@@ -28,10 +28,10 @@ function isValidLinkUrl(url: string): boolean {
 }
 
 interface LinkDialogProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
   defaultUrl: string;
+  onOpenChange: (open: boolean) => void;
   onSubmit: (url: string) => void;
+  open: boolean;
 }
 
 export function LinkDialog({

@@ -48,5 +48,5 @@ export const cycleTheme = (): Theme => {
   return next;
 };
 
-export { getStoredTheme };
 export type { Theme };
+export { getStoredTheme };
