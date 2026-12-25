@@ -1,4 +1,3 @@
-import Link from "@tiptap/extension-link";
 import { Table } from "@tiptap/extension-table";
 import TableCell from "@tiptap/extension-table-cell";
 import TableHeader from "@tiptap/extension-table-header";
@@ -139,20 +138,21 @@ export function Editor() {
 
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      StarterKit.configure({
+        link: {
+          openOnClick: false,
+          autolink: true,
+          HTMLAttributes: {
+            rel: "noopener noreferrer",
+          },
+        },
+      }),
       Table.configure({ resizable: false }),
       TableRow,
       TableCell,
       TableHeader,
       TaskList,
       TaskItem.configure({ nested: true }),
-      Link.configure({
-        openOnClick: false,
-        autolink: true,
-        HTMLAttributes: {
-          rel: "noopener noreferrer",
-        },
-      }),
       Markdown,
     ],
     immediatelyRender: false,
