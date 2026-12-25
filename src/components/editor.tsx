@@ -12,6 +12,7 @@ import StarterKit from "@tiptap/starter-kit";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { downloadMarkdown } from "@/lib/download";
+import { keepPlainCharactersInMarkdown } from "@/lib/markdown-text";
 import { Toolbar } from "./toolbar";
 
 const STORAGE_KEY_PREFIX = "markdown-party-content";
@@ -156,6 +157,7 @@ export function Editor() {
     ],
     immediatelyRender: false,
     onCreate: ({ editor: e }) => {
+      keepPlainCharactersInMarkdown(e);
       const storageKey = ensureStorageKey(storageKeyRef);
       try {
         e.commands.setContent(getInitialContent(storageKey), {
